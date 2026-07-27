@@ -1,0 +1,243 @@
+/* RESET E VARIÁVEIS DE COR */
+:root {
+  --color-bg: #FAF6F5;            /* Fundo levemente rosado/nude */
+  --color-primary: #E58C96;       /* Rosa destaque (igual ao do perfil) */
+  --color-primary-dark: #C86D77;  /* Hover do botão */
+  --color-text: #4A3E3D;          /* Texto principal suave */
+  --color-white: #FFFFFF;
+  --font-title: 'Playfair Display', serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* BOTAO */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+/* HERO SECTION */
+.hero {
+  padding: 60px 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.badge {
+  background: #F3D0D5;
+  color: var(--color-text);
+  padding: 6px 14px;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.hero-text h1 {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #332A29;
+}
+
+.hero-text p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.hero-image {
+  flex: 1;
+  text-align: center;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* SOBRE */
+.about {
+  background-color: var(--color-white);
+  padding: 60px 0;
+  text-align: center;
+}
+
+.about h2, .services h2, .faq h2, .cta-final h2 {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  max-width: 750px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+/* SERVIÇOS */
+.services {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.card {
+  background: var(--color-white);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+
+.card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-family: var(--font-title);
+  margin-bottom: 10px;
+}
+
+/* FAQ */
+.faq {
+  background-color: var(--color-white);
+  padding: 80px 0;
+}
+
+.faq h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.accordion {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid #EAEAEA;
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 20px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+
+.faq-question::after {
+  content: '+';
+  font-size: 1.3rem;
+}
+
+.faq-item.active .faq-question::after {
+  content: '-';
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-answer p {
+  padding-bottom: 20px;
+  color: #666;
+}
+
+/* CTA FINAL E RODAPÉ */
+.cta-final {
+  padding: 80px 0;
+  text-align: center;
+  background: #F8E8E9;
+}
+
+.cta-final p {
+  margin-bottom: 25px;
+}
+
+footer {
+  background-color: #332A29;
+  color: #D3C9C8;
+  text-align: center;
+  padding: 30px 0;
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin-bottom: 5px;
+}
+
+.copyright {
+  margin-top: 15px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* RESPONSIVIDADE (CELULARES) */
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+}
