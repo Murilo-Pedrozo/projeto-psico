@@ -622,47 +622,58 @@
                 </div>
 
 
-                <!-- ============ B) TRILHA: substitui <div class="processo-grid">...</div> (só o grid, dentro de "Como funciona") ============ -->
-                <div class="trilha" id="trilha">
-                    <div class="trilha-linha" aria-hidden="true"><span></span></div>
+        <div class="jornada" id="jornada">
+            <div class="jornada-palco">
 
-                    <article class="trilha-passo">
-                        <span class="trilha-no"><i class="ri-chat-3-line"></i></span>
-                        <div class="trilha-card">
-                            <small>01</small>
-                            <h3>Primeiro contato</h3>
-                            <p>Você entra em contato para conhecer o trabalho e tirar suas dúvidas.</p>
-                        </div>
+                <div class="jornada-arte" id="jornadaArte" aria-hidden="true">
+                    <span class="jornada-brilho"></span>
+                    <!-- o desenho do cérebro com flores é copiado do hero pelo JavaScript -->
+                </div>
+
+                <div class="jornada-texto">
+                    <div class="jornada-topo">
+                        <span class="jornada-etapa"><b id="jNum">01</b> / 04</span>
+                        <span class="jornada-barra" aria-hidden="true"><i></i></span>
+                    </div>
+
+                <div class="jornada-passos">
+                    <article class="jornada-passo ativo">
+                        <small>primeiro contato</small>
+                        <h3>Você dá o primeiro passo.</h3>
+                        <p>Você entra em contato para conhecer o trabalho e tirar suas dúvidas, sem compromisso e no seu tempo.</p>
                     </article>
 
-                    <article class="trilha-passo">
-                        <span class="trilha-no"><i class="ri-calendar-check-line"></i></span>
-                        <div class="trilha-card">
-                            <small>02</small>
-                            <h3>Agendamento</h3>
-                            <p>Encontramos juntos o melhor horário para iniciar seu acompanhamento.</p>
-                        </div>
+                    <article class="jornada-passo">
+                        <small>agendamento</small>
+                        <h3>Encontramos o seu horário.</h3>
+                        <p>Combinamos juntos o melhor dia e a melhor modalidade, online ou presencial, para iniciar o acompanhamento.</p>
                     </article>
 
-                    <article class="trilha-passo">
-                        <span class="trilha-no"><i class="ri-user-heart-line"></i></span>
-                        <div class="trilha-card">
-                            <small>03</small>
-                            <h3>Primeira sessão</h3>
-                            <p>Conhecemos sua história, suas necessidades e seus objetivos.</p>
-                        </div>
+                    <article class="jornada-passo">
+                        <small>primeira sessão</small>
+                        <h3>Conhecemos a sua história.</h3>
+                        <p>É um espaço de escuta para entender suas necessidades e seus objetivos. Você fala no seu ritmo.</p>
                     </article>
 
-                    <article class="trilha-passo">
-                        <span class="trilha-no"><i class="ri-heart-pulse-line"></i></span>
-                        <div class="trilha-card">
-                            <small>04</small>
-                            <h3>Acompanhamento</h3>
-                            <p>Construímos estratégias personalizadas para o seu processo.</p>
-                        </div>
+                    <article class="jornada-passo">
+                        <small>acompanhamento</small>
+                        <h3>Construímos o caminho juntos.</h3>
+                        <p>Com estratégias personalizadas da TCC, seguimos o seu processo com cuidado e ao seu ritmo.</p>
                     </article>
                 </div>
 
+                <div class="jornada-pontos" role="tablist" aria-label="Etapas do processo">
+                    <button type="button" class="ativo" data-i="0" aria-label="Etapa 1: primeiro contato"></button>
+                    <button type="button" data-i="1" aria-label="Etapa 2: agendamento"></button>
+                    <button type="button" data-i="2" aria-label="Etapa 3: primeira sessão"></button>
+                    <button type="button" data-i="3" aria-label="Etapa 4: acompanhamento"></button>
+                </div>
+
+                <a href="#contatos" class="btn btn-primary jornada-cta">COMEÇAR AGORA <i class="ri-arrow-right-line"></i></a>
+                 </div>
+
+                </div>
+            </div>
 
 
             </div>

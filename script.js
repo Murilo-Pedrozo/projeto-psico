@@ -490,3 +490,87 @@ if (footerYear) {
   });
   hero.addEventListener("pointerleave", () => { alvoX = 0; alvoY = 0; iniciar(); });
 })();
+
+/* =========================================================
+   JORNADA: seção fixa com o cérebro que floresce (cole no FINAL do script.js)
+========================================================= */
+(function () {
+  const jornada = document.getElementById("jornada");
+  const arte = document.getElementById("jornadaArte");
+  const heroSvg = document.querySelector(".hero-brain");
+  if (!jornada || !arte || !heroSvg) return;
+
+  const passos = Array.from(jornada.querySelectorAll(".jornada-passo"));
+  const pontos = Array.from(jornada.querySelectorAll(".jornada-pontos button"));
+  const num = document.getElementById("jNum");
+
+  /* 1) Copia o desenho do hero e prepara para ser desenhado pela rolagem */
+  const svg = heroSvg.cloneNode(true);
+  svg.classList.remove("hero-brain");
+  svg.removeAttribute("style");
+  svg.querySelectorAll("[class]").forEach((el) => {
+    el.setAttribute("class", el.getAttribute("class").replace(/\bcb-/g, "jb-"));
+  });
+  svg.querySelectorAll(".jb-pulsos").forEach((g) => g.remove());
+
+  const grupos = [
+    { el: svg.querySelector(".jb-cerebro"), v: "--gb" }
+  ];
+  svg.querySelectorAll(".jb-flor").forEach((el, i) => grupos.push({ el: el, v: "--g" + (i + 1) }));
+
+  grupos.forEach((g) => {
+    if (!g.el) return;
+    g.el.style.cssText = "--g: var(" + g.v + ")";
+    const paths = Array.from(g.el.querySelectorAll(".jb-linhas path"));
+    const ds = paths.map((p) => parseFloat((p.getAttribute("style") || "").replace(/[^\d.]/g, "")) || 0);
+    const min = Math.min.apply(null, ds), max = Math.max.apply(null, ds);
+    paths.forEach((p, i) => {
+      p.setAttribute("style", "--dn:" + ((ds[i] - min) / (max - min || 1)).toFixed(3));
+    });
+  });
+  arte.appendChild(svg);
+
+  /* 2) Rolagem -> progresso (0 a 1) */
+  const total = passos.length;
+  let atual = -1, ticking = false;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+
+  function ir(i) {
+    if (i === atual) return;
+    atual = i;
+    passos.forEach((p, k) => p.classList.toggle("ativo", k === i));
+    pontos.forEach((b, k) => b.classList.toggle("ativo", k === i));
+    if (num) num.textContent = "0" + (i + 1);
+  }
+
+  function atualizar() {
+    ticking = false;
+    const r = jornada.getBoundingClientRect();
+    const alcance = r.height - window.innerHeight;
+    const p = alcance > 0 ? clamp(-r.top / alcance) : 0;
+
+    jornada.style.setProperty("--p", p.toFixed(3));
+    svg.style.setProperty("--gb", clamp(p / 0.32).toFixed(3));
+    svg.style.setProperty("--g1", clamp((p - 0.26) / 0.22).toFixed(3));
+    svg.style.setProperty("--g2", clamp((p - 0.46) / 0.22).toFixed(3));
+    svg.style.setProperty("--g3", clamp((p - 0.66) / 0.22).toFixed(3));
+    arte.style.setProperty("--p", p.toFixed(3));
+
+    ir(Math.min(total - 1, Math.floor(p * total)));
+  }
+
+  function pedir() { if (!ticking) { ticking = true; requestAnimationFrame(atualizar); } }
+  window.addEventListener("scroll", pedir, { passive: true });
+  window.addEventListener("resize", pedir);
+  atualizar();
+
+  /* 3) Clicar numa bolinha rola até aquela etapa */
+  pontos.forEach((b) => {
+    b.addEventListener("click", () => {
+      const i = Number(b.dataset.i);
+      const topo = jornada.getBoundingClientRect().top + window.scrollY;
+      const alcance = jornada.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: topo + alcance * ((i + 0.5) / total), behavior: "smooth" });
+    });
+  });
+})();
