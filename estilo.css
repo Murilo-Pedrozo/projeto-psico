@@ -2704,3 +2704,21 @@ footer {
     translate: calc(var(--px, 0) * 18px) calc(-48% + var(--py, 0) * 12px);
   }
 }
+/* FAQ no celular: 1 coluna (vence a regra base da linha 2433) */
+@media (max-width: 900px) {
+  section.faq .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  section.faq .faq-grid > * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  section.faq,
+  section.como-funciona {
+    padding: 90px 0;
+  }
+}
